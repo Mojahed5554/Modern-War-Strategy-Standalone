@@ -1,0 +1,25 @@
+name: Godot Check
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Import project
+        run: godot --headless --editor --path . --import --quit
+      - name: Parse main scripts
+        run: |
+          godot --headless --path . --check-only --script res://scripts/main.gd
+          godot --headless --path . --check-only --script res://scripts/sim/modern_war_state.gd
+          godot --headless --path . --check-only --script res://scripts/world/iso_battlefield.gd
+      - name: Smoke test
+        run: godot --headless --path . --script res://tests/modern_war_smoke.gd
