@@ -59,10 +59,20 @@ func _build_ui() -> void:
 	ui_layer.layer = 20
 	add_child(ui_layer)
 	ui_root = Control.new()
-	ui_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui_root.add_theme_font_override("font", ARABIC_FONT)
 	ui_layer.add_child(ui_root)
+	# CanvasLayer لا يملك Control أبًا؛ طبّق الامتداد بعد الإضافة حتى يحصل
+	# الجذر على مساحة الـViewport فعلًا على Android بدل أن يبدأ بحجم صفري.
+	ui_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ui_root.size = get_viewport().get_visible_rect().size
+	var background := ColorRect.new()
+	background.name = "AndroidBackground"
+	background.color = Color("06141a")
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ui_root.add_child(background)
+	ui_root.move_child(background, 0)
 	_build_title_panel()
 	_build_hud()
 	_build_results()
