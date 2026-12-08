@@ -73,7 +73,7 @@ jobs:
           mkdir -p build/android
           godot --headless --verbose --path . --export-debug "Android Debug" "build/android/${APK_NAME}"
           test -s "build/android/${APK_NAME}"
-          file "build/android/${APK_NAME}"
+          ls -lh "build/android/${APK_NAME}"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
