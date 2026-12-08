@@ -14,6 +14,7 @@
 - اختبار دخان آلي وREADME ووثائق معمارية وترخيص الخط.
 - GitHub Actions لفحص Godot وSmoke Test.
 - Android Debug export preset وWorkflow يبني APK ويرفعه كـArtifact قابل للتنزيل.
+- تفعيل `armeabi-v7a` مع `arm64-v8a` في APK لتوسيع توافق أجهزة Android.
 - وثيقة `docs/android-build.md` تشرح التشغيل وحدود التوقيع.
 
 ### Changed
