@@ -25,7 +25,8 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
-window/handheld/orientation=1
+; Godot Android orientation: 0 = landscape. The game UI is authored at 1280x720.
+window/handheld/orientation=0
 
 [editor]
 
