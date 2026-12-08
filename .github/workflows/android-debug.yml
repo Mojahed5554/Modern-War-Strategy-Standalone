@@ -1,0 +1,84 @@
+name: Android Debug APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, development]
+    paths:
+      - '**.gd'
+      - '**.tscn'
+      - '**.tres'
+      - '**.cfg'
+      - 'project.godot'
+      - 'assets/**'
+      - 'web/**'
+      - '.github/workflows/android-debug.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.gd'
+      - '**.tscn'
+      - '**.tres'
+      - '**.cfg'
+      - 'project.godot'
+      - 'assets/**'
+      - 'web/**'
+      - '.github/workflows/android-debug.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-debug-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: '4.7.2'
+  APK_NAME: Modern-War-Strategy-debug.apk
+
+jobs:
+  build-apk:
+    name: Build Android Debug APK
+    runs-on: ubuntu-24.04
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Prepare Godot export templates
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p "$HOME/.local/share/godot/export_templates" "$HOME/.config"
+          if [ "$HOME" != "/root" ] && [ -d "/root/.local/share/godot/export_templates/${GODOT_VERSION}.stable" ]; then
+            cp -a "/root/.local/share/godot/export_templates/${GODOT_VERSION}.stable" "$HOME/.local/share/godot/export_templates/"
+          fi
+          if [ "$HOME" != "/root" ] && [ -d "/root/.config/godot" ] && [ ! -e "$HOME/.config/godot" ]; then
+            cp -a "/root/.config/godot" "$HOME/.config/godot"
+          fi
+
+      - name: Import project
+        run: godot --headless --editor --path . --import --quit
+
+      - name: Run smoke test
+        run: godot --headless --path . --script res://tests/modern_war_smoke.gd
+
+      - name: Export debug APK
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p build/android
+          godot --headless --verbose --path . --export-debug "Android Debug" "build/android/${APK_NAME}"
+          test -s "build/android/${APK_NAME}"
+          file "build/android/${APK_NAME}"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: modern-war-strategy-android-debug
+          path: build/android/${{ env.APK_NAME }}
+          if-no-files-found: error
+          retention-days: 14

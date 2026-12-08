@@ -13,6 +13,8 @@
 - دعم لمس وتحديد متعدد وسحب وكاميرا وتكبير.
 - اختبار دخان آلي وREADME ووثائق معمارية وترخيص الخط.
 - GitHub Actions لفحص Godot وSmoke Test.
+- Android Debug export preset وWorkflow يبني APK ويرفعه كـArtifact قابل للتنزيل.
+- وثيقة `docs/android-build.md` تشرح التشغيل وحدود التوقيع.
 
 ### Changed
 

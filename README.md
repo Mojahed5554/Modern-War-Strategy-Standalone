@@ -18,6 +18,10 @@ npm run check
 npm run preview:build
 ```
 
+## تنزيل APK عبر GitHub Actions
+
+لبناء نسخة Android تجريبية، افتح [Workflow Android Debug APK](https://github.com/Mojahed5554/Modern-War-Strategy-Standalone/actions/workflows/android-debug.yml) واضغط **Run workflow**. بعد نجاح التشغيل، نزّل Artifact باسم `modern-war-strategy-android-debug` من قسم **Artifacts**. التفاصيل والحدود موثقة في [`docs/android-build.md`](docs/android-build.md). هذه APK Debug للتجربة وليست نسخة Release موقعة للنشر في Google Play.
+
 ## ما يعمل في الإصدار الحالي
 
 - قائمة بداية عربية وواجهة HUD أفقية مناسبة للمس.
@@ -31,7 +35,7 @@ npm run preview:build
 
 ## الحالة والحدود المعروفة
 
-هذه **نسخة المرحلة الأولى القابلة للعب** وليست ادعاءً بإكمال كل نطاق المشروع الكبير. محرر Sandbox والحملة متعددة المهام والبحرية التفصيلية ودعم APK Release واختبارات 500/1000 وحدة ما زالت مراحل لاحقة. اللعب الجماعي غير منفذ ولا يُعلن عنه كميزة متاحة.
+هذه **نسخة المرحلة الأولى القابلة للعب** وليست ادعاءً بإكمال كل نطاق المشروع الكبير. محرر Sandbox والحملة متعددة المهام والبحرية التفصيلية ودعم APK Release واختبارات 500/1000 وحدة ما زالت مراحل لاحقة. يتوفر الآن مسار APK Debug عبر GitHub Actions، بينما لا توجد APK Release موقعة بعد. اللعب الجماعي غير منفذ ولا يُعلن عنه كميزة متاحة.
 
 الهدف التالي هو فصل مشاهد وأنظمة Sandbox، توسيع اقتصاد الإنتاج، إضافة حفظ سيناريوهات، ثم إعداد تصدير Android واختبار الأداء على أجهزة فعلية.
 
@@ -43,6 +47,7 @@ npm run preview:build
 - `scripts/main.gd`: مدير القوائم والـHUD وتدفق النتيجة.
 - `tests/`: اختبارات دخان محدودة للأنظمة الحرجة.
 - `docs/architecture.md`: قرارات التصميم وخارطة الطريق.
+- `docs/android-build.md`: بناء APK Debug وحدود نسخة Release.
 - `assets/fonts/`: الخط العربي وترخيصه.
 
 ## المستودع
